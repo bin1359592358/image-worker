@@ -1,0 +1,21 @@
+{
+  "name": "image-generation-workflow",
+  "version": "1.0.0",
+  "description": "图片生成工作流 - 基于AI的产品广告图生成系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@volcengine/openapi": "^1.36.0",
+    "axios": "^1.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "form-data": "^4.0.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.20.1"
+  }
+}
