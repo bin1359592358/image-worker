@@ -208,15 +208,20 @@ async function queryTask(taskId, model = 'jimeng_t2i_v40') {
   
   const url = 'https://' + host + '/?' + canonicalQuerystring;
   
-  const response = await axios({
-    method: 'POST',
-    url: url,
-    headers: headers,
-    data: requestBody,
-    timeout: 60000
-  });
-  
-  return response.data;
+  try {
+    const response = await axios({
+      method: 'POST',
+      url: url,
+      headers: headers,
+      data: requestBody,
+      timeout: 60000
+    });
+    
+    return response.data;
+  } catch (error) {
+    console.error('查询任务API错误:', error.response?.data || error.message);
+    throw new Error(error.response?.data?.message || error.message || '查询任务失败');
+  }
 }
 
 // ==================== 主生成函数 ====================
